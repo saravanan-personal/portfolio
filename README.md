@@ -3,8 +3,8 @@
 React + Vite + Framer Motion static site, deployed to GitHub Pages via GitHub Actions.
 
 ## Edit content (no component changes needed)
-- `src/data/profile.js`: name, GitHub username, links, stats, skills
-- `src/data/experience.js`: roles, awards, and every achievement (each is one object)
+- `src/data/profile.js`: name, GitHub username, links, impact stats, focus areas, education
+- `src/data/work.js`: selected work items (each tagged with a focus area) and recognition
 
 ## Run
 ```bash
