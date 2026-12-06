@@ -1,16 +1,41 @@
 export const profile = {
   name: "Saravanan P",
   title: "Senior Software Engineer",
-  tagline: "Backend and platform engineer building reliable, cost-efficient systems and practical AI features.",
   about:
-    "I'm a software engineer focused on backend systems and platform work. I enjoy turning slow, costly or fragile systems into fast, reliable ones, and I use AI tooling where it genuinely speeds up delivery.",
-  github: "your-github-username", // <-- change this
+    "Software Engineer with a strong background in designing and developing scalable web applications, backend systems, and distributed architectures. Experienced in Ruby on Rails, API development, database design, and cloud infrastructure, with a focus on building robust systems that address complex business and technical requirements.",
+  avatar: "", // photo file name in /public (e.g. "avatar.jpg"); leave empty to show initials
+  github: "", // your GitHub username; leave empty to hide the GitHub link and Projects section
   linkedin: "https://www.linkedin.com/in/saravanan-p-809752213",
-  resume: "resume.pdf",
-  avatar: "avatar.png", // placeholder in /public, replace with your own photo (same name or update this path)
+  resume: "saravanan-resume.pdf", // file lives in /public
   // Impact list. Each item is expandable: `summary` shows collapsed,
   // `details` (paragraphs) and `points` (bullets) show when expanded. Add as many as you like.
   impact: [
+    {
+      metric: "AI tools",
+      title: "AI-assisted development",
+      summary: "Better code indexing and faster delivery.",
+      details: ["Configured project-level code indexing to improve completion accuracy, and used AI tools to speed up delivery and surface bugs and weak spots."],
+    },
+    {
+      metric: "Security",
+      title: "Code review and hardening",
+      summary: "Performance and security improvements across monoliths and microservices.",
+      details: ["Reviewed code across multiple monolith and microservice applications, identifying and driving improvements in performance and security."],
+    },
+    {
+      value: 10, prefix: "<", suffix: " min",
+      title: "CI builds, down from 40+ minutes",
+      summary: "Profiled and restructured the CI pipeline to remove bottlenecks.",
+      details: [
+        "End-to-end checks and builds were taking more than 40 minutes, slowing every pull request and burning CI credits. I profiled the pipeline to find where time was actually spent and reworked the slowest stages.",
+        "Alongside this, I sped up the test suite itself from over 2 hours to 30-45 minutes by improving the database cleaning strategy and cutting external network calls in tests.",
+      ],
+      points: [
+        "CI pipeline: 40+ min → under 10 min",
+        "Test suite: 2h+ → 30-45 min",
+        "Lower CI credit consumption and much shorter developer wait time",
+      ],
+    },
     {
       value: 85, suffix: "%",
       title: "Lower API spend after replacing a vendor service",
@@ -40,20 +65,6 @@ export const profile = {
       ],
     },
     {
-      value: 10, prefix: "<", suffix: " min",
-      title: "CI builds, down from 40+ minutes",
-      summary: "Profiled and restructured the CI pipeline to remove bottlenecks.",
-      details: [
-        "End-to-end checks and builds were taking more than 40 minutes, slowing every pull request and burning CI credits. I profiled the pipeline to find where time was actually spent and reworked the slowest stages.",
-        "Alongside this, I sped up the test suite itself from over 2 hours to 30-45 minutes by improving the database cleaning strategy and cutting external network calls in tests.",
-      ],
-      points: [
-        "CI pipeline: 40+ min → under 10 min",
-        "Test suite: 2h+ → 30-45 min",
-        "Lower CI credit consumption and much shorter developer wait time",
-      ],
-    },
-    {
       value: 75, suffix: "%",
       title: "Faster heavy report queries",
       summary: "Pre-calculation for a large report generation query.",
@@ -63,18 +74,6 @@ export const profile = {
       points: [
         "Processing time reduced by 75%",
         "CPU usage reduced by 25%",
-      ],
-    },
-    {
-      value: 60, suffix: "%",
-      title: "Higher user satisfaction with a support chatbot",
-      summary: "An in-house chatbot built on a vector database and an LLM.",
-      details: [
-        "I led the build of a support chatbot that indexes help content in a vector database and uses an LLM to answer user questions with relevant, grounded responses, taking routine questions off the support team.",
-      ],
-      points: [
-        "User satisfaction improved by 60%",
-        "Support response time reduced by about 30%",
       ],
     },
     {
@@ -89,39 +88,30 @@ export const profile = {
         "Ongoing monitoring-driven performance and stability fixes",
       ],
     },
+    {
+      metric: "Integrations",
+      title: "System integrations",
+      summary: "Reliable data movement between multiple systems.",
+      details: ["Built integrations across multiple systems to move data reliably, improving data accuracy and operational efficiency."],
+    },
   ],
   focus: [
     {
-      emoji: "⚙️",
-      title: "Backend & Web",
-      text: "Designing services and APIs that stay fast and maintainable as products grow.",
+      title: "Full-stack Development", icon: "code",
       tools: ["Ruby on Rails", "Python", "C", "JavaScript", "React", "REST APIs", "Microservices", "RSpec"],
     },
     {
-      emoji: "☁️",
-      title: "Cloud & Infrastructure",
-      text: "Automating delivery and running workloads on Kubernetes and AWS.",
+      title: "Cloud & Infrastructure", icon: "cloud",
       tools: ["AWS", "Kubernetes", "Docker", "Terraform", "ArgoCD", "CircleCI", "Jenkins", "Datadog"],
     },
     {
-      emoji: "🔀",
-      title: "Data & Streaming",
-      text: "Event-driven pipelines and datastores tuned for throughput and cost.",
+      title: "Data & Streaming", icon: "database",
       tools: ["Kafka", "PostgreSQL", "Redis", "DynamoDB", "SQS", "SQL", "NoSQL"],
     },
     {
-      emoji: "🤖",
-      title: "AI & Automation",
-      text: "Applying GenAI, vector search and computer vision to real workflows.",
-      tools: ["GenAI", "Vector Database", "Computer Vision", "Claude", "Cursor"],
+      title: "AI & Automation", icon: "spark",
+      tools: ["GenAI", "Vector Database", "Computer Vision", "AI coding tools", "Code indexing"],
     },
-  ],
-  // Key/value table shown under "What I do". Keep it free of personal contact details.
-  facts: [
-    ["Role", "Senior Software Engineer"],
-    ["Focus", "Backend & platform"],
-    ["Core stack", "Rails · Kafka · Kubernetes · AWS"],
-    ["Education", "B.E. EIE, 2021 · CGPA 9.11"],
   ],
   education: {
     school: "Karpagam College of Engineering",

@@ -1,10 +1,11 @@
 # Portfolio
 
-React + Vite + Framer Motion static site, deployed to GitHub Pages via GitHub Actions.
+React + Vite static site, deployed to GitHub Pages via GitHub Actions.
 
 ## Edit content (no component changes needed)
-- `src/data/profile.js`: name, GitHub username, links, impact stats, focus areas, education
-- `src/data/work.js`: selected work items (each tagged with a focus area) and recognition
+- `src/data/profile.js`: name, about, GitHub username (empty hides the GitHub link and repo list), links, impact items, skills, education
+- `src/data/work.js`: Lead items and recognition
+- `src/data/projects.js`: projects (features, tech stack, optional screenshots in `public/projects/`)
 
 ## Run
 ```bash
@@ -19,5 +20,6 @@ npm run build    # production build in dist/
 3. Repo Settings → Pages → Source: **GitHub Actions**.
 
 ## Resume PDF
-Compile your `.tex` with XeLaTeX and save it as `public/resume.pdf`.
-Remove the phone number from that PDF too, since it will be public.
+The resume lives in `public/` and is linked via `resume` in `src/data/profile.js`.
+To update it, replace the file (or change the name in `profile.js`).
+Remove personal details like a phone number from the PDF first, since it will be public.

@@ -2,16 +2,19 @@ import { useEffect, useState } from "react";
 import { profile } from "./data/profile.js";
 import { recognition } from "./data/work.js";
 import Section from "./components/Section.jsx";
-import Impact from "./components/Impact.jsx";
-import Achievement from "./components/Achievement.jsx";
-import Work from "./components/Work.jsx";
+import Entry from "./components/Entry.jsx";
+import Lead from "./components/Lead.jsx";
+import Projects from "./components/Projects.jsx";
 import Repos from "./components/Repos.jsx";
 
-const tabs = [
-  ["overview", "Overview"],
+const nav = [
+  ["about", "About me"],
+  ["skills", "Skills"],
   ["impact", "Impact"],
-  ["work", "Selected work"],
+  ["lead", "Lead"],
   ["projects", "Projects"],
+  ["recognition", "Recognition"],
+  ["education", "Education"],
 ];
 
 // Small inline icons so we don't need an icon library.
@@ -21,129 +24,137 @@ const icons = {
   download: "M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM4 19a1 1 0 0 1 1 1h14a1 1 0 1 1 2 0 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2 1 1 0 0 1 1-1Z",
 };
 const Icon = ({ name }) => (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden><path d={icons[name]} /></svg>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden><path d={icons[name]} /></svg>
 );
 
+// [label, href, icon, isDownload]
+const links = [
+  profile.github && ["GitHub", `https://github.com/${profile.github}`, "github"],
+  ["LinkedIn", profile.linkedin, "linkedin"],
+  ["Download resume", profile.resume, "download", true],
+].filter(Boolean);
+
+// Minimal outline icons for the skill categories.
+const skillIcons = {
+  code: <><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /><path d="m14 4-4 16" /></>,
+  cloud: <path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5a4.75 4.75 0 0 1 0 9.5H7Z" />,
+  database: <><ellipse cx="12" cy="5.5" rx="8" ry="3" /><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13" /><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" /></>,
+  spark: <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />,
+};
+const SkillIcon = ({ name }) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{skillIcons[name]}</svg>
+);
+
+const initials = profile.name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+
 export default function App() {
-  // Dark is the default; a visitor's own toggle choice is remembered.
-  const [dark, setDark] = useState(() => {
-    try { return localStorage.getItem("theme") !== "light"; } catch { return true; }
-  });
-  const [active, setActive] = useState("overview");
-  const [area, setArea] = useState("All");
-  const [impactRun, setImpactRun] = useState(0); // bump to replay the Impact counters
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === "dark");
+  const [active, setActive] = useState("about");
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
   }, [dark]);
 
-  // Highlight the tab of the section currently in view.
+  // Highlight the nav item of the section currently in view.
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-35% 0px -60% 0px" }
+      { rootMargin: "-30% 0px -60% 0px" }
     );
-    tabs.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    nav.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => io.disconnect();
   }, []);
 
-  const showArea = (title) => {
-    setArea(title);
-    document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <div className="page">
-      <div className="frame">
-        <header className="hero">
-          <img className="avatar" src={profile.avatar} alt={profile.name} width="168" height="168" />
-          <div className="hero-text">
-            <p className="eyebrow">👋 Hi, I'm</p>
-            <h1>{profile.name}</h1>
-            <p className="role">{profile.title}</p>
-            <p className="about">{profile.tagline}</p>
-            <div className="socials">
-              <a className="round" href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /></a>
-              <a className="round" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-            </div>
-          </div>
-        </header>
-
-        <nav className="tabs">
-          <div className="tab-links">
-            {tabs.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className={active === id ? "on" : ""}
-                onClick={id === "impact" ? () => setImpactRun((r) => r + 1) : undefined}>{label}</a>
+    <div className="layout">
+      <aside className="rail">
+        <div>
+          {profile.avatar
+            ? <img className="avatar" src={profile.avatar} alt="" width="64" height="64" />
+            : <div className="avatar" aria-hidden>{initials}</div>}
+          <h1 className="name">{profile.name}</h1>
+          <p className="role">{profile.title}</p>
+          <div className="links">
+            {links.map(([label, href, icon, file]) => (
+              file
+                ? <a key={label} href={href} download aria-label={label} title={label}><Icon name={icon} /></a>
+                : <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}><Icon name={icon} /></a>
             ))}
           </div>
-          <button className="theme" onClick={() => setDark(!dark)} aria-label="Toggle dark mode" aria-pressed={dark}>
-            <span className="emoji" aria-hidden>{dark ? "☀️" : "🌙"}</span>
-            <span>{dark ? "Light" : "Dark"}</span>
-          </button>
-        </nav>
-
-        <div className="body">
-          <aside className="side">
-            <div className="block">
-              <h2 className="side-title">Toolkit</h2>
-              {profile.focus.map((f) => (
-                <div key={f.title} className="tool-group">
-                  <h3><span className="emoji">{f.emoji}</span> {f.title}</h3>
-                  <div className="chips">{f.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="block" id="recognition">
-              <h2 className="side-title">Recognition</h2>
-              {recognition.map((a) => <Achievement key={a.title} {...a} />)}
-            </div>
-          </aside>
-
-          <main>
-            <Section id="overview" emoji="🎯" title="What I do">
-              <p className="lead">{profile.about}</p>
-              <div className="focus">
-                {profile.focus.map((f) => (
-                  <button key={f.title} className="card" onClick={() => showArea(f.title)}>
-                    <span className="card-icon">{f.emoji}</span>
-                    <h3>{f.title}</h3>
-                    <p>{f.text}</p>
-                    <span className="card-link">See work →</span>
-                  </button>
-                ))}
-              </div>
-
-              <div className="actions">
-                <div className="cta">
-                  <a className="btn primary" href={profile.resume}><Icon name="download" /> Download resume</a>
-                </div>
-              </div>
-
-              <dl className="facts">
-                {profile.facts.map(([k, v]) => (
-                  <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
-                ))}
-              </dl>
-            </Section>
-
-            <Section id="impact" emoji="📈" title="Impact">
-              <p className="muted">Click any result for the problem, approach and outcome.</p>
-              <Impact items={profile.impact} replay={impactRun} />
-            </Section>
-
-            <Section id="work" emoji="🛠️" title="Selected work">
-              <p className="muted">Filter by area, and click any item for details.</p>
-              <Work area={area} setArea={setArea} />
-            </Section>
-
-            <Section id="projects" emoji="🧪" title="Projects"><Repos /></Section>
-          </main>
+          <nav aria-label="Sections">
+            {nav.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className={active === id ? "on" : ""}>{label}</a>
+            ))}
+          </nav>
         </div>
+        <div className="rail-foot">
+          <button className="theme" onClick={() => setDark(!dark)} aria-pressed={dark}>
+            {dark ? "Light mode" : "Dark mode"}
+          </button>
+        </div>
+      </aside>
+
+      <main>
+        <Section id="about" label="About me">
+          <p className="about">{profile.about}</p>
+        </Section>
+
+        <Section id="skills" label="Technical skills">
+          <div className="skills">
+            {profile.focus.map((f) => (
+              <div key={f.title} className="skill">
+                <h3><SkillIcon name={f.icon} />{f.title}</h3>
+                <div className="chips">{f.tools.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="impact" label="Impact">
+          <div className="entries">
+            {profile.impact.map((i) => (
+              <Entry key={i.title} metric={i.metric ?? `${i.prefix ?? ""}${i.value}${i.suffix ?? ""}`} title={i.title} summary={i.summary}>
+                {i.details.map((p) => <p key={p}>{p}</p>)}
+                {i.points && <ul>{i.points.map((p) => <li key={p}>{p}</li>)}</ul>}
+              </Entry>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="lead" label="Lead">
+          <Lead />
+        </Section>
+
+        <Section id="projects" label="Projects">
+          <Projects />
+        </Section>
+
+        <Section id="recognition" label="Recognition">
+          <div className="entries">
+            {recognition.map((r) => (
+              <Entry key={r.title} badge={r.tag} title={r.title} summary={r.summary}>
+                <p>{r.details}</p>
+              </Entry>
+            ))}
+          </div>
+        </Section>
+
+        <Section id="education" label="Education">
+          <div className="entries">
+            <div className="entry">
+              <div className="entry-text">
+                <strong>{profile.education.degree}</strong>
+                <small>{profile.education.school} · {profile.education.score}</small>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {profile.github && <Repos />}
 
         <footer>© {new Date().getFullYear()} {profile.name}</footer>
-      </div>
+      </main>
     </div>
   );
 }
